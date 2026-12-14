@@ -23,17 +23,22 @@ import { dotName } from '../../src/views/xtm/lib/dot-name';
 /** The width of the panel and its centre line, mm; the left and right columns. Why: one module wide, as the M466P. */
 const W = 55.49, C = W / 2, L = 15, R = 40.5;
 
+/**
+ * The knob caps, one colour per kind of parameter, the same on every new DSP face (user, 2026-12-13: "give the
+ * parameters coloured knob caps"): time yellow, level / mix / threshold white, feedback red, rate / depth green,
+ * frequency amber; ratio, range and pan stay black (shape, like Q on the equalisers).
+ */
 /** The M466R panel. Why: the faces are data (src/modules/insert-face.ts). */
 const PANEL: Panel = {
   w: W, top: 196, bottom: 20,
   items: [
     { kind: 'html', key: 'label', at: [C, 186], w: 52 },
     { kind: 'html', key: 'thld', at: [C, 174], w: 52 },
-    { kind: 'knob', key: 'thld_db', label: 'THRESHOLD', at: [C, 149], d: 18, barrel: true, min: -40, max: 0, step: 0.5, unit: 'dBFS RMS', ticks: 9, scale: [[-40, '-40'], [-30, '-30'], [-20, '-20'], [-10, '-10'], [0, '0']] },
+    { kind: 'knob', key: 'thld_db', cap: 'white', label: 'THRESHOLD', at: [C, 149], d: 18, barrel: true, min: -40, max: 0, step: 0.5, unit: 'dBFS RMS', ticks: 9, scale: [[-40, '-40'], [-30, '-30'], [-20, '-20'], [-10, '-10'], [0, '0']] },
     { kind: 'text', at: [C, 129], s: 'THRESHOLD dB RMS', size: 2 },
-    { kind: 'knob', key: 'window_s', label: 'WINDOW', at: [L, 110], d: 12, min: 0.1, max: 10, log: true, step: 0.1, unit: 's', ticks: 5, scale: [[0.1, '.1'], [1, '1'], [10, '10']] },
+    { kind: 'knob', key: 'window_s', cap: 'yellow', label: 'WINDOW', at: [L, 110], d: 12, min: 0.1, max: 10, log: true, step: 0.1, unit: 's', ticks: 5, scale: [[0.1, '.1'], [1, '1'], [10, '10']] },
     { kind: 'text', at: [L, 98], s: 'WINDOW s', size: 2 },
-    { kind: 'knob', key: 'release_s', label: 'RELEASE', at: [R, 110], d: 12, min: 0.5, max: 30, log: true, step: 0.1, unit: 's', ticks: 5, scale: [[0.5, '.5'], [3, '3'], [30, '30']] },
+    { kind: 'knob', key: 'release_s', cap: 'yellow', label: 'RELEASE', at: [R, 110], d: 12, min: 0.5, max: 30, log: true, step: 0.1, unit: 's', ticks: 5, scale: [[0.5, '.5'], [3, '3'], [30, '30']] },
     { kind: 'text', at: [R, 98], s: 'RLS s', size: 2 },
     { kind: 'vu', at: [C, 64], w: 40, h: 28, meter: 'vu', square: true },
     { kind: 'led', label: 'LIM (taking 1 dB or more)', at: [L, 36], colour: 'red', meter: 'lim' },
