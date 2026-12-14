@@ -1,0 +1,9 @@
+{
+  "views": [
+    {"view": "level", "minModules": 30, "models": ["M466R"]}
+  ],
+  "rust": {"crates": ["wbs-rms-limiter"]},
+  "api": [
+    {"path": "/api/racks", "keys": ["modules", "racks"]}
+  ]
+}

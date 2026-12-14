@@ -1,0 +1,17 @@
+# Copyright (c) 2016 Tony Kuzub, contributor and maintainer (i@like.audio). Licensed under the Apache License, Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0). Ward-Beck Systems is a trademark (Ward-Beck.com - Ward-Beck.ca).
+# The M466R RMS Limiter's DSP: a slow RMS (thermal) limiter for loudspeakers, with the insert's JSON settings.
+# Its own workspace: the Ward-Beck Plugin-Core inserts (wbs-inserts) take it by git URL (WBSps.ca/.cargo/config.toml
+# points it at the Tap's clone) and the Audio Tap runs it as a rack module.
+#   cargo test     (in this folder)
+[package]
+name = "wbs-rms-limiter"
+version = "26.12.13"
+edition = "2021"
+license = "Apache-2.0"
+description = "Ward-Beck M466R RMS Limiter: holds the RMS over WINDOW (0.1 ... 10 s) to THRESHOLD, slow RELEASE; short peaks pass to the peak stage"
+publish = false
+
+[workspace]
+
+[dependencies]
+serde_json = "1"
