@@ -1,6 +1,6 @@
 {
   "views": [
-    {"view": "level", "minModules": 30, "models": ["M466R"]}
+    {"view": "level", "tab": 3, "minModules": 10, "models": ["M466R"]}
   ],
   "rust": {"crates": ["wbs-rms-limiter"]},
   "api": [
