@@ -36,11 +36,11 @@ Hold the model number M466R for 0.6 s: the board opens.
 <!-- made:use -->
 Open the XTM at [#level-3](https://xtm.wbsps.ca/#level-3). The [Ward-Beck Audio Tap](https://github.com/WardBeckSystems/Ward-Beck-Audio-Tap) must run on the same computer.
 
-1. PUSH the bottom screw. PICK the source.
-2. PUSH the screw again to close it.
-3. PUSH RMS until its lamp lights.
-4. TURN THRESHOLD to the level to hold.
-5. TURN WINDOW for the averaging time.
+1. PUSH the bottom screw.
+2. PICK the source at RECEIVER.
+3. PUSH the screw again to close it.
+4. PUSH RMS until its lamp lights.
+5. TURN THRESHOLD to the level to hold.
 6. TURN RLS for the return time.
 7. WATCH LIM. It lights when it limits.
 <!-- /made:use -->

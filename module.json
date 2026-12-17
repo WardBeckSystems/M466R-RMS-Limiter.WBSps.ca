@@ -11,11 +11,11 @@
       "engine": { "plugin": "racks", "device": "M466R.*" },
       "io": { "in": "audio", "out": "audio" },
       "guide": [
-        "PUSH the bottom screw. PICK the source.",
+        "PUSH the bottom screw.",
+        "PICK the source at RECEIVER.",
         "PUSH the screw again to close it.",
         "PUSH RMS until its lamp lights.",
         "TURN THRESHOLD to the level to hold.",
-        "TURN WINDOW for the averaging time.",
         "TURN RLS for the return time.",
         "WATCH LIM. It lights when it limits."
       ]
