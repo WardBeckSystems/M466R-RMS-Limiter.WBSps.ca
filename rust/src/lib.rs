@@ -26,9 +26,11 @@
 
 use serde_json::{json, Map, Value};
 
-/// The ranges of the controls. Why: `set` checks each against them, and the face draws them.
+/// THRESHOLD, dBFS RMS: lowest and highest. Why: `set` checks each control against its range, and the face draws them.
 pub const THLD_DB: (f32, f32) = (-40.0, 0.0);
+/// WINDOW, s: how long the power is averaged.
 pub const WINDOW_S: (f32, f32) = (0.1, 10.0);
+/// RELEASE, s: how fast the gain comes back.
 pub const RELEASE_S: (f32, f32) = (0.5, 30.0);
 /// How fast the gain-reduction meter falls back, dB/s. Why: the face reads every 100 ms.
 const FALL_DB_S: f32 = 20.0;

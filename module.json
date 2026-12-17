@@ -1,0 +1,24 @@
+{
+  "modules": [
+    {
+      "model": "M466R",
+      "name": "RMS Limiter",
+      "does": "PROTECTS LOUDSPEAKERS FROM LONG LOUD SOUND",
+      "view": "level",
+      "archive": null,
+      "from": "M466",
+      "core": { "repo": "WardBeckSystems/RMS-Limiter.WBSps.ca", "path": "rust/src", "crate": "wbs-rms-limiter" },
+      "engine": { "plugin": "racks", "device": "M466R.*" },
+      "io": { "in": "audio", "out": "audio" },
+      "guide": [
+        "PUSH the bottom screw to open RECEIVER.",
+        "PICK the source at RECEIVER.",
+        "SET RMS in.",
+        "TURN THRESHOLD to the level to hold.",
+        "TURN WINDOW for the averaging time.",
+        "TURN RLS for the return time.",
+        "WATCH LIM. It lights when it limits."
+      ]
+    }
+  ]
+}

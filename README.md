@@ -5,6 +5,11 @@ A slow RMS (thermal) limiter for the Ward-Beck XTM and the Ward-Beck Audio Tap: 
 The M466 Limiter Compressor family, R for RMS. From the DSP Modules Audit of 2026-12-13 (2026|59), item 3.2
 ([XTM.WBSps.ca#139](https://github.com/WardBeckSystems/XTM.WBSps.ca/issues/139)); it stands in the XTM's LEVEL bucket 3 (PROCESSING ▸ LEVEL), and in every venue PA zone before its peak limiter (PLACE.STAGE.WBSps.ca).
 
+## On a job
+
+Put it last but one before a loudspeaker: a peak limiter (M466L) comes after it. The M466R holds the average power;
+the peak limiter catches the short peaks. Set THRESHOLD from the power that the loudspeaker can take for a long time.
+
 ## Controls
 
 | Control | Range | What it does |
@@ -28,6 +33,7 @@ Meters: `gr_db` (the GR VU), `rms_db`, `lim` (1 dB or more), `lamp`.
   insert `M466R`; the Audio Tap runs it in its buckets (`/api/racks`, ids `M466R`, `M466R.2` …, output
   `<source>.RmsLimited`).
 - `web/M466R.ts`: the face, for the XTM.
+- [rust/examples/use_it.rs](rust/examples/use_it.rs): the module in your own Rust program.
 - [TEST.md](TEST.md), [test/module-test.json](test/module-test.json): the tests.
 
 ## Licence
