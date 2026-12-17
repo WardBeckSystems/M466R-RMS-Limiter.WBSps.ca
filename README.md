@@ -1,14 +1,49 @@
 # M466R RMS Limiter
 
+<!-- made:top -->
+| Module | What it does | Live module | Archive document | Core code |
+|---|---|---|---|---|
+| **M466R RMS Limiter** | PROTECTS LOUDSPEAKERS FROM LONG LOUD SOUND | [#level-3](https://xtm.wbsps.ca/#level-3) | new; from [M466](https://github.com/WardBeckSystems/MODULES.DYNAMICS.M466-Limiter-Compressor-Module) | [wbs-rms-limiter](https://github.com/WardBeckSystems/RMS-Limiter.WBSps.ca/tree/main/rust/src) |
+<!-- /made:top -->
+
 A slow RMS (thermal) limiter for the Ward-Beck XTM and the Ward-Beck Audio Tap: it protects loudspeakers from long loud passages. It holds the power over WINDOW to THRESHOLD and lets short peaks pass on to the peak limiter.
 
 The M466 Limiter Compressor family, R for RMS. From the DSP Modules Audit of 2026-12-13 (2026|59), item 3.2
 ([XTM.WBSps.ca#139](https://github.com/WardBeckSystems/XTM.WBSps.ca/issues/139)); it stands in the XTM's LEVEL bucket 3 (PROCESSING ▸ LEVEL), and in every venue PA zone before its peak limiter (PLACE.STAGE.WBSps.ca).
 
-## On a job
+## Front
 
-Put it last but one before a loudspeaker: a peak limiter (M466L) comes after it. The M466R holds the average power;
-the peak limiter catches the short peaks. Set THRESHOLD from the power that the loudspeaker can take for a long time.
+<!-- made:front -->
+<img src="docs/front.png" alt="The front of the M466R RMS Limiter" height="560">
+<!-- /made:front -->
+
+## In its bucket
+
+<!-- made:bucket -->
+<img src="docs/bucket.png" alt="The whole bucket: LEVEL in the XTM" width="100%">
+<!-- /made:bucket -->
+
+## Its board
+
+<!-- made:board -->
+Hold the model number M466R for 0.6 s: the board opens.
+
+<img src="docs/pcb.png" alt="The board: IN, GUIDE, CIRCUIT, SETTINGS, OUT" width="100%">
+<!-- /made:board -->
+
+## How to use
+
+<!-- made:use -->
+Open the XTM at [#level-3](https://xtm.wbsps.ca/#level-3). The [Ward-Beck Audio Tap](https://github.com/WardBeckSystems/Ward-Beck-Audio-Tap) must run on the same computer.
+
+1. PUSH the bottom screw to open RECEIVER.
+2. PICK the source at RECEIVER.
+3. SET RMS in.
+4. TURN THRESHOLD to the level to hold.
+5. TURN WINDOW for the averaging time.
+6. TURN RLS for the return time.
+7. WATCH LIM. It lights when it limits.
+<!-- /made:use -->
 
 ## Controls
 
@@ -20,6 +55,186 @@ the peak limiter catches the short peaks. Set THRESHOLD from the power that the 
 | RELEASE    | 0.5 … 30 s | how fast the gain comes back (default 3) |
 
 Meters: `gr_db` (the GR VU), `rms_db`, `lim` (1 dB or more), `lamp`.
+
+## Ins and outs
+
+<!-- made:io -->
+| Module |  | Flow | Channels | Rate |
+|---|---|---|---|---|
+| M466R | in | any MXL flow (RECEIVER) | 1 … 64 | the rate of the flow |
+| M466R | out | `wbs-rack-m466r`, named `<source>.RmsLimited` | as the input | as the input |
+
+Control by a protocol: each line of [Parameters](#parameters) has the same path in NMOS IS-12, NMOS IS-07 (a tally), Ember+ and SMPTE ST 2138. By RPC, `racks/m466r/thld_db` is `GetRacksM466rThldDb` and `SetRacksM466rThldDb`.
+<!-- /made:io -->
+
+## API
+
+<!-- made:api -->
+The Tap answers on `http://localhost:8467`. A second copy has the id `M466R.2`, and so on.
+
+**`GET /api/racks`** gives each insert that runs: `{ "modules": […], "racks": { "<id>": { … } }, "max_channels": 64 }`. One entry of `racks`:
+
+```json
+{
+  "id": "M466R",
+  "module": "M466R",
+  "on": true,
+  "source": "wbs-flow-ref-tone",
+  "source_label": "Ward-Beck POD-33 Precision Tone Flow (Float32 5.1)",
+  "keyed": false,
+  "key": "",
+  "key_label": "",
+  "key_dbfs": [],
+  "key_db": 0,
+  "channels": 6,
+  "rate": 48000,
+  "settings": {
+    "insert": true,
+    "thld_db": -10,
+    "window_s": 1,
+    "release_s": 3,
+    "pre_gain_db": 0,
+    "pre_drive": 0,
+    "out_drive": 0,
+    "out_db": 0
+  },
+  "…": "7 more keys",
+  "in_dbfs": ["…"],
+  "out_dbfs": ["…"]
+}
+```
+
+**`POST /api/racks`** changes one module. The answer is its entry of `racks`.
+
+```sh
+curl -s localhost:8467/api/racks -d '{"id":"M466R","source":"wbs-flow-ref-tone"}'   # the source
+curl -s localhost:8467/api/racks -d '{"id":"M466R","settings":{"thld_db":-10}}'
+curl -s localhost:8467/api/racks -d '{"id":"M466R","on":false}'   # out: straight through
+```
+<!-- /made:api -->
+
+## Parameters
+
+<!-- made:params -->
+| Path | Label | Kind | Range | Unit | Step |  |
+|---|---|---|---|---|---|---|
+| `racks/m466r/on` | M466R · IN | bool | true, false | – | – | get, set |
+| `racks/m466r/insert` | M466R · INSERT | bool | true, false | – | – | get, set |
+| `racks/m466r/thld_db` | M466R · THRESHOLD | number | −40 … 0 | dBFS | 0.5 | get, set |
+| `racks/m466r/window_s` | M466R · WINDOW | number | 0.1 … 10 | s | 0.1 | get, set |
+| `racks/m466r/release_s` | M466R · RELEASE | number | 0.5 … 30 | s | 0.5 | get, set |
+| `racks/m466r/pre_gain_db` | M466R · PRE GAIN | number | −20 … 40 | dB | 0.5 | get, set |
+| `racks/m466r/pre_drive` | M466R · PRE DRIVE | number | 0 … 100 | % | 1 | get, set |
+| `racks/m466r/out_drive` | M466R · OUT DRIVE | number | 0 … 100 | % | 1 | get, set |
+| `racks/m466r/out_db` | M466R · OUT | number | −20 … 20 | dB | 0.5 | get, set |
+
+The same names, without `racks/<id>/`, are the keys of `settings` in `POST /api/racks` (`on` is beside them). A range that is not here is not stated by the registry; the DSP refuses a value that is out of its range and says why.
+
+All of them, with their values now: `GET /api/params`.
+<!-- /made:params -->
+
+## Hooks and handles
+
+<!-- made:hooks -->
+### DSP and engine
+
+Crate [`wbs-rms-limiter`](https://github.com/WardBeckSystems/RMS-Limiter.WBSps.ca/tree/main/rust/src). The code states no latency.
+
+| Public item | What it does |
+|---|---|
+| `const THLD_DB: (f32, f32) = (-40.0, 0.0)` | THRESHOLD, dBFS RMS: lowest and highest. |
+| `const WINDOW_S: (f32, f32) = (0.1, 10.0)` | WINDOW, s: how long the power is averaged. |
+| `const RELEASE_S: (f32, f32) = (0.5, 30.0)` | RELEASE, s: how fast the gain comes back. |
+| `struct M466R` | The M466R: its controls, the power detector, the gain and the meters. |
+| `fn new() -> M466R` (`M466R`) | In, THRESHOLD −10 dBFS RMS, WINDOW 1 s, RELEASE 3 s. |
+| `fn process(&mut self, sample_rate: u32, chans: &mut [&mut [f32]])` (`M466R`) | Limits `chans` (planar, in place). |
+| `fn settings(&self) -> Value` (`M466R`) | The settings, as the insert grammar has them. |
+| `fn set(&mut self, c: &Map<String, Value>) -> Result<(), String>` (`M466R`) | Changes any of the settings, each checked; nothing changes if one is wrong. |
+| `fn gr_db(&self) -> f32` (`M466R`) | The gain reduction now (dB, ≥ 0). |
+| `fn meters(&self) -> Value` (`M466R`) | The meters: `gr_db` (held, falling 20 dB/s), `rms_db` (the detector), `lim` (1 dB or more taken), `lamp` (IN). |
+
+Insert id: `M466R`, in the list `MODULES` of [`wbs-inserts`](https://github.com/WardBeckSystems/Ward-Beck-Plugin-Core/tree/main/inserts). Each one has the same hooks there (`Dsp`): `process`, `settings`, `set`, `meters`. Its meters: `gr_db`, `rms_db`, `lim`, `lamp`.
+
+### Face
+
+| Export | File | What it is |
+|---|---|---|
+| `m466r(id, labels, rackBreak)` | [web/M466R.ts](web/M466R.ts) | Makes an M466R face with id `id`; `labels` keeps the yellow labels (the LEVEL bucket's store). |
+
+The bucket shell of the XTM (`src/modules/insert-rack.ts`) draws the panel and puts `data-ir-mod="<id>"` and `data-ir-key="<setting>"` on each control. The settings on this face: `thld_db`, `window_s`, `release_s`, `insert`.
+
+`data-*` marks (the face writes them; the XTM's shell or CSS reads them): `data-level-label`.
+<!-- /made:hooks -->
+
+## Build with it
+
+<!-- made:build -->
+In `Cargo.toml`:
+
+```toml
+[dependencies]
+wbs-rms-limiter = { git = "https://github.com/WardBeckSystems/RMS-Limiter.WBSps.ca" }
+```
+
+The example [rust/examples/use_it.rs](rust/examples/use_it.rs):
+
+```rust
+// Ten seconds of a loud tone: the power comes down to THRESHOLD.
+use wbs_rms_limiter::M466R;
+use serde_json::json;
+
+fn main() {
+    let mut m = M466R::new();
+    m.set(json!({"thld_db": -10.0, "window_s": 1.0}).as_object().unwrap()).expect("a setting in its range");
+    let mut left: Vec<f32> = (0..480000).map(|i| 0.8 * (i as f32 * 0.1309).sin()).collect();
+    let mut right = left.clone();
+    for (l, r) in left.chunks_mut(256).zip(right.chunks_mut(256)) {
+        m.process(48000, &mut [l, r]); // planar blocks, changed in place
+    }
+    println!("{}", m.meters());
+}
+```
+
+Build and test:
+
+```sh
+cargo test --manifest-path rust/Cargo.toml
+cargo run --manifest-path rust/Cargo.toml --example use_it
+
+# the face, in the XTM
+git clone --recurse-submodules https://github.com/WardBeckSystems/XTM.WBSps.ca && cd XTM.WBSps.ca
+npm install && npx vite
+```
+<!-- /made:build -->
+
+## Reuse it
+
+<!-- made:reuse -->
+- **As a crate**: `wbs-rms-limiter` depends on no host. Add the Cargo line above to any Rust program.
+- **As an insert**: `M466R` is an id of [`wbs-inserts`](https://github.com/WardBeckSystems/Ward-Beck-Plugin-Core/tree/main/inserts). The Audio Tap runs it on any flow (`/api/racks`), and the same DSP runs in a browser as WebAssembly ([`web-dsp`](https://github.com/WardBeckSystems/Ward-Beck-Plugin-Core/tree/main/web-dsp)).
+- **As a plugin**: `M466R` is in the bundle `wbs-modules` (VST3, CLAP): `cargo xtask bundle wbs-modules --release` in [Ward-Beck-Plugin-Core](https://github.com/WardBeckSystems/Ward-Beck-Plugin-Core).
+- **As a face**: the XTM mounts this repo as `RMS-Limiter.WBSps.ca/`. The face imports the parts that it shares (the module shell, the dot screens) from the `src/` of the XTM, so it runs inside the XTM or a page with that folder. The XTM uses it so (`src/views/level-view.ts`):
+
+  ```ts
+  import { m466r } from '../../RMS-Limiter.WBSps.ca/web/M466R';
+  ```
+- **Licence**: Apache 2.0 ([LICENSE](LICENSE), [NOTICE](NOTICE)). Keep the notices. Ward-Beck Systems is a trademark; the licence does not cover the name.
+<!-- /made:reuse -->
+
+## Test
+
+<!-- made:test -->
+The tests and the procedure by hand: [TEST.md](TEST.md). From the XTM's folder:
+
+```sh
+node tools/module-test.mjs RMS-Limiter.WBSps.ca
+```
+<!-- /made:test -->
+
+## On a job
+
+Put it last but one before a loudspeaker: a peak limiter (M466L) comes after it. The M466R holds the average power;
+the peak limiter catches the short peaks. Set THRESHOLD from the power that the loudspeaker can take for a long time.
 
 ## How it works
 
