@@ -3,7 +3,7 @@
 <!-- made:top -->
 | Module | What it does | Live module | Archive document | Core code |
 |---|---|---|---|---|
-| **M466R RMS Limiter** | PROTECTS LOUDSPEAKERS FROM LONG LOUD SOUND | [#level-3](https://xtm.wbsps.ca/#level-3) | new; from [M466](https://github.com/WardBeckSystems/MODULES.DYNAMICS.M466-Limiter-Compressor-Module) | [wbs-rms-limiter](https://github.com/WardBeckSystems/RMS-Limiter.WBSps.ca/tree/main/rust/src) |
+| **M466R RMS Limiter** | PROTECTS LOUDSPEAKERS FROM LONG LOUD SOUND | [#level-3](https://xtm.wbsps.ca/#level-3) | new; from [M466](https://github.com/WardBeckSystems/MODULES.DYNAMICS.M466-Limiter-Compressor-Module) | [wbs-rms-limiter](https://github.com/WardBeckSystems/M466R-RMS-Limiter.WBSps.ca/tree/main/rust/src) |
 <!-- /made:top -->
 
 A slow RMS (thermal) limiter for the Ward-Beck XTM and the Ward-Beck Audio Tap: it protects loudspeakers from long loud passages. It holds the power over WINDOW to THRESHOLD and lets short peaks pass on to the peak limiter.
@@ -138,7 +138,7 @@ All of them, with their values now: `GET /api/params`.
 <!-- made:hooks -->
 ### DSP and engine
 
-Crate [`wbs-rms-limiter`](https://github.com/WardBeckSystems/RMS-Limiter.WBSps.ca/tree/main/rust/src). The code states no latency.
+Crate [`wbs-rms-limiter`](https://github.com/WardBeckSystems/M466R-RMS-Limiter.WBSps.ca/tree/main/rust/src). The code states no latency.
 
 | Public item | What it does |
 |---|---|
@@ -173,7 +173,7 @@ In `Cargo.toml`:
 
 ```toml
 [dependencies]
-wbs-rms-limiter = { git = "https://github.com/WardBeckSystems/RMS-Limiter.WBSps.ca" }
+wbs-rms-limiter = { git = "https://github.com/WardBeckSystems/M466R-RMS-Limiter.WBSps.ca" }
 ```
 
 The example [rust/examples/use_it.rs](rust/examples/use_it.rs):

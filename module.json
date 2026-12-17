@@ -7,7 +7,7 @@
       "view": "level",
       "archive": null,
       "from": "M466",
-      "core": { "repo": "WardBeckSystems/RMS-Limiter.WBSps.ca", "path": "rust/src", "crate": "wbs-rms-limiter" },
+      "core": { "repo": "WardBeckSystems/M466R-RMS-Limiter.WBSps.ca", "path": "rust/src", "crate": "wbs-rms-limiter" },
       "engine": { "plugin": "racks", "device": "M466R.*" },
       "io": { "in": "audio", "out": "audio" },
       "guide": [
