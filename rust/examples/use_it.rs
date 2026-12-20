@@ -4,12 +4,12 @@ use wbs_rms_limiter::M466R;
 use serde_json::json;
 
 fn main() {
-    let mut m = M466R::new();
-    m.set(json!({"thld_db": -10.0, "window_s": 1.0}).as_object().unwrap()).expect("a setting in its range");
-    let mut left: Vec<f32> = (0..480000).map(|i| 0.8 * (i as f32 * 0.1309).sin()).collect();
+    let mut limiter = M466R::new();
+    limiter.set(json!({"thld_db": -10.0, "window_s": 1.0}).as_object().unwrap()).expect("a setting in its range");
+    let mut left: Vec<f32> = (0..480000).map(|sample_index| 0.8 * (sample_index as f32 * 0.1309).sin()).collect();
     let mut right = left.clone();
-    for (l, r) in left.chunks_mut(256).zip(right.chunks_mut(256)) {
-        m.process(48000, &mut [l, r]); // planar blocks, changed in place
+    for (left_block, right_block) in left.chunks_mut(256).zip(right.chunks_mut(256)) {
+        limiter.process(48000, &mut [left_block, right_block]); // planar blocks, changed in place
     }
-    println!("{}", m.meters());
+    println!("{}", limiter.meters());
 }
