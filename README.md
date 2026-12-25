@@ -6,10 +6,17 @@
 | **M466R RMS Limiter** | PROTECTS LOUDSPEAKERS FROM LONG LOUD SOUND | [#level-3](https://xtm.wbsps.ca/#level-3) | new; from [M466](https://github.com/WardBeckSystems/MODULES.DYNAMICS.M466-Limiter-Compressor-Module) | [wbs-rms-limiter](https://github.com/WardBeckSystems/M466R-RMS-Limiter.WBSps.ca/tree/main/rust/src) |
 <!-- /made:top -->
 
-A slow RMS (thermal) limiter for the Ward-Beck XTM and the Ward-Beck Audio Tap: it protects loudspeakers from long loud passages. It holds the power over WINDOW to THRESHOLD and lets short peaks pass on to the peak limiter.
+The M466R is a slow RMS (Root Mean Square) limiter. It protects loudspeakers from long loud passages.
 
-The M466 Limiter Compressor family, R for RMS. From the DSP Modules Audit of 2026-12-13 (2026|59), item 3.2
-([XTM.WBSps.ca#139](https://github.com/WardBeckSystems/XTM.WBSps.ca/issues/139)); it stands in the XTM's LEVEL bucket 3 (PROCESSING ▸ LEVEL), and in every venue PA zone before its peak limiter (PLACE.STAGE.WBSps.ca).
+- It holds the power over WINDOW to THRESHOLD.
+- It lets short peaks go to the peak limiter.
+- It runs in the Ward-Beck Audio Tap. Its face is in the Ward-Beck XTM (XTM console).
+
+It is in the M466 Limiter Compressor family. R means RMS. The DSP (Digital Signal Processing) Modules Audit of
+2026-12-13 (2026|59), item 3.2, asked for it ([XTM.WBSps.ca#139](https://github.com/WardBeckSystems/XTM.WBSps.ca/issues/139)).
+
+- The XTM shows it in LEVEL bucket 3 (PROCESSING ▸ LEVEL).
+- Each venue PA (Public Address) zone runs it before its peak limiter (PLACE.STAGE.WBSps.ca).
 
 ## Front
 
@@ -142,16 +149,16 @@ Crate [`wbs-rms-limiter`](https://github.com/WardBeckSystems/M466R-RMS-Limiter.W
 
 | Public item | What it does |
 |---|---|
-| `const THLD_DB: (f32, f32) = (-40.0, 0.0)` | THRESHOLD, dBFS RMS: lowest and highest. |
-| `const WINDOW_S: (f32, f32) = (0.1, 10.0)` | WINDOW, s: how long the power is averaged. |
-| `const RELEASE_S: (f32, f32) = (0.5, 30.0)` | RELEASE, s: how fast the gain comes back. |
+| `const THRESHOLD_DECIBELS: (f32, f32) = (-40.0, 0.0)` | THRESHOLD, dBFS RMS: lowest and highest. |
+| `const WINDOW_SECONDS: (f32, f32) = (0.1, 10.0)` | WINDOW, seconds: how long the power is averaged. |
+| `const RELEASE_SECONDS: (f32, f32) = (0.5, 30.0)` | RELEASE, seconds: how fast the gain comes back. |
 | `struct M466R` | The M466R: its controls, the power detector, the gain and the meters. |
-| `fn new() -> M466R` (`M466R`) | In, THRESHOLD −10 dBFS RMS, WINDOW 1 s, RELEASE 3 s. |
-| `fn process(&mut self, sample_rate: u32, chans: &mut [&mut [f32]])` (`M466R`) | Limits `chans` (planar, in place). |
-| `fn settings(&self) -> Value` (`M466R`) | The settings, as the insert grammar has them. |
-| `fn set(&mut self, c: &Map<String, Value>) -> Result<(), String>` (`M466R`) | Changes any of the settings, each checked; nothing changes if one is wrong. |
-| `fn gr_db(&self) -> f32` (`M466R`) | The gain reduction now (dB, ≥ 0). |
-| `fn meters(&self) -> Value` (`M466R`) | The meters: `gr_db` (held, falling 20 dB/s), `rms_db` (the detector), `lim` (1 dB or more taken), `lamp` (IN). |
+| `fn new() -> M466R` (`M466R`) | In, THRESHOLD −10 dBFS RMS, WINDOW 1 second, RELEASE 3 seconds. |
+| `fn process(&mut self, sample_rate: u32, channels: &mut [&mut [f32]])` (`M466R`) | Limits `channels` (planar, in place). |
+| `fn settings(&self) -> Value` (`M466R`) | The settings, as the insert grammar has them (the keys are the wire names the faces read). |
+| `fn set(&mut self, changes: &Map<String, Value>) -> Result<(), String>` (`M466R`) | Changes any of the settings, each checked; nothing changes if one is wrong. |
+| `fn gain_reduction_decibels(&self) -> f32` (`M466R`) | The gain reduction now (decibels, ≥ 0). |
+| `fn meters(&self) -> Value` (`M466R`) | The meters: `gr_db` (gain reduction, held, falling 20 decibels per second), `rms_db` (the detector), `lim` (1 decibel or more taken), `lamp` (IN). |
 
 Insert id: `M466R`, in the list `MODULES` of [`wbs-inserts`](https://github.com/WardBeckSystems/Ward-Beck-Plugin-Core/tree/main/inserts). Each one has the same hooks there (`Dsp`): `process`, `settings`, `set`, `meters`. Its meters: `gr_db`, `rms_db`, `lim`, `lamp`.
 
@@ -184,14 +191,14 @@ use wbs_rms_limiter::M466R;
 use serde_json::json;
 
 fn main() {
-    let mut m = M466R::new();
-    m.set(json!({"thld_db": -10.0, "window_s": 1.0}).as_object().unwrap()).expect("a setting in its range");
-    let mut left: Vec<f32> = (0..480000).map(|i| 0.8 * (i as f32 * 0.1309).sin()).collect();
+    let mut limiter = M466R::new();
+    limiter.set(json!({"thld_db": -10.0, "window_s": 1.0}).as_object().unwrap()).expect("a setting in its range");
+    let mut left: Vec<f32> = (0..480000).map(|sample_index| 0.8 * (sample_index as f32 * 0.1309).sin()).collect();
     let mut right = left.clone();
-    for (l, r) in left.chunks_mut(256).zip(right.chunks_mut(256)) {
-        m.process(48000, &mut [l, r]); // planar blocks, changed in place
+    for (left_block, right_block) in left.chunks_mut(256).zip(right.chunks_mut(256)) {
+        limiter.process(48000, &mut [left_block, right_block]); // planar blocks, changed in place
     }
-    println!("{}", m.meters());
+    println!("{}", limiter.meters());
 }
 ```
 
@@ -241,6 +248,24 @@ the peak limiter catches the short peaks. Set THRESHOLD from the power that the 
 1. The detector: the mean square of all channels, one pole over WINDOW.
 2. The gain it wants: THRESHOLD − RMS when over (infinite ratio, feed-forward on the input's power).
 3. The gain goes down with half of WINDOW and back up with RELEASE, the same on every channel.
+
+## MIDI 2.0
+
+The draft profile is in [midi/README.md](midi/README.md) and [midi/profile.json](midi/profile.json). `tools/midi2_profiles.py` writes these files. Do not edit them.
+
+- The profile identifier is `7D 00 00 13 01` (bucket CONTROL, 19). `7D` is the development manufacturer identifier.
+- The parameters of this module start with `racks/m466r/`.
+- The profile also lists the parameters of the other inserts, because all inserts use the `racks` plugin.
+
+## Install and deploy
+
+- **Tap:** download a release of the [Ward-Beck Audio Tap](https://github.com/WardBeckSystems/Ward-Beck-Audio-Tap). As an alternative, build it in its folder with `cargo build --release`.
+- **Tap on Linux:** `linux/install.sh` installs the build as a user service. The Tap README gives the Windows and macOS steps.
+- **DSP (Digital Signal Processing):** Ward-Beck-Plugin-Core takes this crate by its git URL. Build the Tap again to get a change.
+- **Local build:** in a WBSps.ca checkout, `.cargo/config.toml` uses the clone in the Tap's `modules/RMS-Limiter.WBSps.ca/`.
+- **Face:** this repository is a submodule of [XTM.WBSps.ca](https://github.com/WardBeckSystems/XTM.WBSps.ca). Commit here first. Then update the submodule pointer in the XTM.
+- **Check:** in the XTM folder, run `node tools/module-test.mjs RMS-Limiter.WBSps.ca`.
+- **Publish (maintainer only):** in the XTM folder, run `tools/deploy-window.sh "<short description>"`. This command builds the site, uploads it, commits and pushes.
 
 ## Layout
 
