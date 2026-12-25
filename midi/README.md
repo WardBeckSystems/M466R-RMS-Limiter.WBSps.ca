@@ -28,3 +28,5 @@ Profile `7D 00 00 13 01`. Resources: ResourceList, DeviceInfo, State.
 | `racks/m466r/release_s` | number |
 | `racks/m466r/thld_db` | number |
 | `racks/m466r/window_s` | number |
+
+A further copy of a rack module is `racks/<module>-<number>/...`, with the same parameters.
