@@ -15,7 +15,7 @@ The M466R is a slow RMS (Root Mean Square) limiter. It protects loudspeakers fro
 It is in the M466 Limiter Compressor family. R means RMS. The DSP (Digital Signal Processing) Modules Audit of
 2026-12-13 (2026|59), item 3.2, asked for it ([XTM.WBSps.ca#139](https://github.com/WardBeckSystems/XTM.WBSps.ca/issues/139)).
 
-- The XTM shows it in LEVEL bucket 3 (PROCESSING ▸ LEVEL).
+- The XTM shows it in LEVEL bucket 3 (DYNAMICS ▸ LEVEL).
 - Each venue PA (Public Address) zone runs it before its peak limiter (PLACE.STAGE.WBSps.ca).
 
 ## Front
