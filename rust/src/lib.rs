@@ -154,6 +154,17 @@ impl M466R {
         -self.gain_decibels
     }
 
+    /// Gives each meter of `meters` by name, as a number (a flag 0 or 1; no reading: NaN, not a number), without
+    /// building JSON (JavaScript Object Notation).
+    ///
+    /// Why: a plugin reads the meters on its audio thread, which must not allocate (WBSps.ca-Site-building-tools#43).
+    pub fn read_meters(&self, visit: &mut dyn FnMut(&'static str, f32)) {
+        visit("gr_db", self.gain_reduction_meter);
+        visit("rms_db", self.rms_decibels.max(-120.0));
+        visit("lim", f32::from(u8::from(-self.gain_decibels >= 1.0)));
+        visit("lamp", f32::from(u8::from(self.insert)));
+    }
+
     /// The meters: `gr_db` (gain reduction, held, falling 20 decibels per second), `rms_db` (the detector), `lim`
     /// (1 decibel or more taken), `lamp` (IN).
     pub fn meters(&self) -> Value {
@@ -275,5 +286,32 @@ mod tests {
         assert_eq!(limiter.settings()["thld_db"], json!(-10.0));
         limiter.set(json!({"release_s": 10.0}).as_object().unwrap()).unwrap();
         assert_eq!(limiter.settings()["release_s"], json!(10.0));
+    }
+
+    /// `read_meters` gives the same names and values as `meters`, before any audio and after a second of it.
+    #[test]
+    fn read_meters_gives_what_meters_gives() {
+        let mut module = M466R::new();
+        for round in 0..2 {
+            if round == 1 {
+                let mut left: Vec<f32> = (0..48_000).map(|sample_index| (sample_index as f32 * 0.13).sin() * 0.5).collect();
+                let mut right = left.clone();
+                for (left_block, right_block) in left.chunks_mut(256).zip(right.chunks_mut(256)) {
+                    module.process(48_000, &mut [left_block, right_block]);
+                }
+            }
+            let expected = module.meters();
+            let mut count = 0;
+            module.read_meters(&mut |name, value| {
+                count += 1;
+                let wanted = match &expected[name] {
+                    serde_json::Value::Bool(flag) => f32::from(u8::from(*flag)),
+                    serde_json::Value::Null => f32::NAN,
+                    number => number.as_f64().expect("a meter is a number or a flag") as f32,
+                };
+                assert!(value == wanted || (value.is_nan() && wanted.is_nan()), "{name}: {value} is not {wanted}");
+            });
+            assert_eq!(Some(count), expected.as_object().map(|meters| meters.len()));
+        }
     }
 }
