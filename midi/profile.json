@@ -30,7 +30,8 @@
       "resources": [
         "ResourceList",
         "DeviceInfo",
-        "State"
+        "State",
+        "X-Blocks"
       ],
       "parameters": [
         {
@@ -96,6 +97,192 @@
           "max": 10.0,
           "step": 0.1,
           "unit": "s"
+        }
+      ],
+      "blocks": [
+        {
+          "name": "M466R/input",
+          "label": "INPUT",
+          "role": "input",
+          "parameters": []
+        },
+        {
+          "name": "M466R/chain_on",
+          "label": "CHAIN ON",
+          "role": "switch",
+          "parameters": [
+            "racks/m466r/on"
+          ]
+        },
+        {
+          "name": "M466R/pre_gain",
+          "label": "PRE GAIN",
+          "role": "gain",
+          "parameters": [
+            "racks/m466r/pre_gain_db"
+          ]
+        },
+        {
+          "name": "M466R/drive_in",
+          "label": "DRIVE IN",
+          "role": "dynamics",
+          "parameters": [
+            "racks/m466r/pre_drive"
+          ]
+        },
+        {
+          "name": "M466R/in_switch",
+          "label": "IN",
+          "role": "switch",
+          "parameters": [
+            "racks/m466r/insert"
+          ]
+        },
+        {
+          "name": "M466R/power",
+          "label": "POWER SUM",
+          "role": "mixer",
+          "parameters": []
+        },
+        {
+          "name": "M466R/window",
+          "label": "RMS WINDOW",
+          "role": "detector",
+          "parameters": [
+            "racks/m466r/window_s"
+          ]
+        },
+        {
+          "name": "M466R/computer",
+          "label": "GAIN COMPUTER",
+          "role": "control",
+          "parameters": [
+            "racks/m466r/thld_db"
+          ]
+        },
+        {
+          "name": "M466R/smoothing",
+          "label": "ATTACK / RELEASE",
+          "role": "control",
+          "parameters": [
+            "racks/m466r/release_s"
+          ]
+        },
+        {
+          "name": "M466R/gain",
+          "label": "LIMITER GAIN",
+          "role": "gain",
+          "parameters": []
+        },
+        {
+          "name": "M466R/meter",
+          "label": "GAIN REDUCTION",
+          "role": "meter",
+          "parameters": []
+        },
+        {
+          "name": "M466R/drive_out",
+          "label": "DRIVE OUT",
+          "role": "dynamics",
+          "parameters": [
+            "racks/m466r/out_drive"
+          ]
+        },
+        {
+          "name": "M466R/trim_out",
+          "label": "OUTPUT TRIM",
+          "role": "gain",
+          "parameters": [
+            "racks/m466r/out_db"
+          ]
+        },
+        {
+          "name": "M466R/output",
+          "label": "OUTPUT",
+          "role": "output",
+          "parameters": []
+        }
+      ],
+      "connections": [
+        {
+          "source": "M466R/input",
+          "destination": "M466R/chain_on",
+          "control": false
+        },
+        {
+          "source": "M466R/chain_on",
+          "destination": "M466R/pre_gain",
+          "control": false
+        },
+        {
+          "source": "M466R/pre_gain",
+          "destination": "M466R/drive_in",
+          "control": false
+        },
+        {
+          "source": "M466R/drive_in",
+          "destination": "M466R/in_switch",
+          "control": false
+        },
+        {
+          "source": "M466R/in_switch",
+          "destination": "M466R/gain",
+          "control": false
+        },
+        {
+          "source": "M466R/in_switch",
+          "destination": "M466R/power",
+          "control": false
+        },
+        {
+          "source": "M466R/power",
+          "destination": "M466R/window",
+          "control": false
+        },
+        {
+          "source": "M466R/window",
+          "destination": "M466R/computer",
+          "control": true
+        },
+        {
+          "source": "M466R/window",
+          "destination": "M466R/meter",
+          "control": true
+        },
+        {
+          "source": "M466R/computer",
+          "destination": "M466R/smoothing",
+          "control": true
+        },
+        {
+          "source": "M466R/smoothing",
+          "destination": "M466R/gain",
+          "control": true
+        },
+        {
+          "source": "M466R/smoothing",
+          "destination": "M466R/meter",
+          "control": true
+        },
+        {
+          "source": "M466R/gain",
+          "destination": "M466R/drive_out",
+          "control": false
+        },
+        {
+          "source": "M466R/drive_out",
+          "destination": "M466R/trim_out",
+          "control": false
+        },
+        {
+          "source": "M466R/trim_out",
+          "destination": "M466R/output",
+          "control": false
+        },
+        {
+          "source": "M466R/chain_on",
+          "destination": "M466R/output",
+          "control": false
         }
       ]
     }

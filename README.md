@@ -1,5 +1,48 @@
 # M466R RMS Limiter
 
+<!-- made:blocks -->
+## Block diagrams
+
+Solid lines: audio or data. Dotted lines: side chain or control. What each block does: [BLOCKS.md](BLOCKS.md).
+
+### M466R RMS Limiter
+
+```mermaid
+flowchart LR
+    M466R__input(["INPUT"])
+    M466R__chain_on{{"CHAIN ON"}}
+    M466R__pre_gain[/"PRE GAIN"\]
+    M466R__drive_in["DRIVE IN"]
+    M466R__in_switch{{"IN"}}
+    M466R__power(("POWER SUM"))
+    M466R__window>"RMS WINDOW"]
+    M466R__computer[["GAIN COMPUTER"]]
+    M466R__smoothing[["ATTACK / RELEASE"]]
+    M466R__gain[/"LIMITER GAIN"\]
+    M466R__meter>"GAIN REDUCTION"]
+    M466R__drive_out["DRIVE OUT"]
+    M466R__trim_out[/"OUTPUT TRIM"\]
+    M466R__output(["OUTPUT"])
+    M466R__input --> M466R__chain_on
+    M466R__chain_on --> M466R__pre_gain
+    M466R__pre_gain --> M466R__drive_in
+    M466R__drive_in --> M466R__in_switch
+    M466R__in_switch --> M466R__gain
+    M466R__in_switch --> M466R__power
+    M466R__power --> M466R__window
+    M466R__window -.-> M466R__computer
+    M466R__window -.-> M466R__meter
+    M466R__computer -.-> M466R__smoothing
+    M466R__smoothing -.-> M466R__gain
+    M466R__smoothing -.-> M466R__meter
+    M466R__gain --> M466R__drive_out
+    M466R__drive_out --> M466R__trim_out
+    M466R__trim_out --> M466R__output
+    M466R__chain_on --> M466R__output
+```
+
+<!-- /made:blocks -->
+
 <!-- made:top -->
 | Module | What it does | Live module | Archive document | Core code |
 |---|---|---|---|---|
