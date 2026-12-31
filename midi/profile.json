@@ -30,20 +30,50 @@
       "resources": [
         "ResourceList",
         "DeviceInfo",
-        "State",
+        "X-State",
+        "X-ParameterList",
+        "X-Blocks",
         "X-Blocks"
       ],
       "parameters": [
         {
+          "path": "inputs/racks/mNr-read-N/source",
+          "group": "input",
+          "kind": "text"
+        },
+        {
+          "path": "inputs/racks/mNr-read-N/state",
+          "group": "input",
+          "kind": "enum",
+          "options": [
+            "null",
+            "connected",
+            "silent",
+            "active"
+          ]
+        },
+        {
+          "path": "inputs/racks/mNr-read-N/level_db",
+          "group": "input",
+          "kind": "number",
+          "min": -120.0,
+          "max": 24.0,
+          "step": 1.0,
+          "unit": "dB"
+        },
+        {
           "path": "racks/m466r/insert",
+          "group": "parameter",
           "kind": "bool"
         },
         {
           "path": "racks/m466r/on",
+          "group": "parameter",
           "kind": "bool"
         },
         {
           "path": "racks/m466r/out_db",
+          "group": "parameter",
           "kind": "number",
           "min": -20.0,
           "max": 20.0,
@@ -52,6 +82,7 @@
         },
         {
           "path": "racks/m466r/out_drive",
+          "group": "parameter",
           "kind": "number",
           "min": 0.0,
           "max": 100.0,
@@ -60,6 +91,7 @@
         },
         {
           "path": "racks/m466r/pre_drive",
+          "group": "parameter",
           "kind": "number",
           "min": 0.0,
           "max": 100.0,
@@ -68,6 +100,7 @@
         },
         {
           "path": "racks/m466r/pre_gain_db",
+          "group": "parameter",
           "kind": "number",
           "min": -20.0,
           "max": 40.0,
@@ -76,6 +109,7 @@
         },
         {
           "path": "racks/m466r/release_s",
+          "group": "parameter",
           "kind": "number",
           "min": 0.5,
           "max": 30.0,
@@ -84,6 +118,7 @@
         },
         {
           "path": "racks/m466r/thld_db",
+          "group": "parameter",
           "kind": "number",
           "min": -40.0,
           "max": 0.0,
@@ -92,6 +127,7 @@
         },
         {
           "path": "racks/m466r/window_s",
+          "group": "parameter",
           "kind": "number",
           "min": 0.1,
           "max": 10.0,
