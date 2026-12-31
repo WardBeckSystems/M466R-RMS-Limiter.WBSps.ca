@@ -61,6 +61,66 @@ It is in the M466 Limiter Compressor family. R means RMS. The DSP (Digital Signa
 - The XTM shows it in LEVEL bucket 3 (DYNAMICS ▸ LEVEL).
 - Each venue PA (Public Address) zone runs it before its peak limiter (PLACE.STAGE.WBSps.ca).
 
+## Manual
+
+<!-- made:manual -->
+The same manual is in the console: put the pointer on the module and press **?**.
+
+### M466R RMS Limiter
+
+#### What it is for
+
+The M466R holds the average level of a sound. RMS (root mean square) is the average power, which is near to what heats a loudspeaker. Use it to protect loudspeakers or to hold a dense programme steady.
+
+#### How it works
+
+The Audio Tap runs the M466R as an insert on one flow of 1 to 64 channels. The result goes into a new flow, named after the source with .RmsLimited at the end; the source flow does not change. The module measures the average over WINDOW. When the average goes above THRESHOLD, it turns all channels down by the same amount. Short peaks pass, so a peak limiter must follow for those.
+
+#### On the face
+
+| No. | Control | What it does |
+|---|---|---|
+| 1 | **RECEIVER** | In the drawer under the bottom screw. Selects the flow that the module takes. The drawer also shows the name of the output flow, which ends in .RmsLimited, and the level bars. The IN bars are above and the OUT bars are below, one bar for each channel. |
+| 2 | **Name strip** | The strip names the module. Click it to write 8 letters. |
+| 3 | **Threshold screen** | Shows the threshold. |
+| 4 | **THRESHOLD** | Sets the highest average level, from −40 to 0 dB. It starts at −10 dB. |
+| 5 | **WINDOW s** | Sets the time over which the module measures the average, from 0.1 to 10 s. It starts at 1 s. |
+| 6 | **RLS s** | Sets how slowly the level comes back, from 0.5 to 30 s. It starts at 3 s. |
+| 7 | **VU meter** | Shows what the module takes away. The needle drops when it limits. |
+| 8 | **LIM** | The red lamp lights when the module takes 1 dB or more away. |
+| 9 | **IN lamp** | The red lamp lights while the module is in. |
+| 10 | **RMS** | The red key puts the module in or out. It starts in. When it is out, the sound goes straight through. |
+
+#### How to protect a loudspeaker from too much power
+
+1. Push the bottom screw, pick the source at RECEIVER, then push the screw again.
+2. Push RMS until the IN lamp lights.
+3. Turn THRESHOLD to the average level that the loudspeaker can take.
+4. Play the loudest programme.
+5. Look that LIM lights and the needle drops.
+6. Pick the .RmsLimited flow at the feed of the loudspeaker.
+
+**Result:** The average level stays at THRESHOLD or below.
+
+#### How to stop the short peaks as well
+
+1. Go to an M466L.
+2. Pick the .RmsLimited flow at its RECEIVER.
+3. Push TRUE PEAK in.
+4. Turn CEILING to the highest peak that you permit.
+
+**Result:** The M466R holds the average, and the M466L holds the peaks.
+
+#### If something is wrong
+
+| What you see or hear | Why | What to do |
+|---|---|---|
+| Short loud peaks still pass. | The module measures an average, not peaks. | Put an M466L after it with TRUE PEAK in. |
+| The sound stays quiet after a loud part. | RLS s is long. | Turn RLS s down. |
+| The controls move, but the sound does not change. | You listen to the source flow, or RMS is out. | Pick the .RmsLimited flow at the listener, and push RMS until its lamp lights. |
+| The face is dark and nothing moves. | The Audio Tap does not run on this computer. | Start the Ward-Beck Audio Tap. |
+<!-- /made:manual -->
+
 ## Front
 
 <!-- made:front -->

@@ -1,0 +1,128 @@
+{
+  "modules": [
+    {
+      "model": "M466R",
+      "name": "RMS Limiter",
+      "purpose": "The M466R holds the average level of a sound. RMS (root mean square) is the average power, which is near to what heats a loudspeaker. Use it to protect loudspeakers or to hold a dense programme steady.",
+      "works": "The Audio Tap runs the M466R as an insert on one flow of 1 to 64 channels. The result goes into a new flow, named after the source with .RmsLimited at the end; the source flow does not change. The module measures the average over WINDOW. When the average goes above THRESHOLD, it turns all channels down by the same amount. Short peaks pass, so a peak limiter must follow for those.",
+      "controls": [
+        {
+          "name": "RECEIVER",
+          "does": "Selects the flow that the module takes. The drawer also shows the name of the output flow, which ends in .RmsLimited, and the level bars. The IN bars are above and the OUT bars are below, one bar for each channel.",
+          "where": "In the drawer under the bottom screw"
+        },
+        {
+          "name": "Name strip",
+          "does": "The strip names the module. Click it to write 8 letters.",
+          "match": [
+            ".rl-label"
+          ]
+        },
+        {
+          "name": "Threshold screen",
+          "does": "Shows the threshold.",
+          "match": [
+            ".rl-dm"
+          ]
+        },
+        {
+          "name": "THRESHOLD",
+          "does": "Sets the highest average level, from −40 to 0 dB. It starts at −10 dB.",
+          "match": [
+            "thld_db"
+          ]
+        },
+        {
+          "name": "WINDOW s",
+          "does": "Sets the time over which the module measures the average, from 0.1 to 10 s. It starts at 1 s.",
+          "match": [
+            "window_s"
+          ]
+        },
+        {
+          "name": "RLS s",
+          "does": "Sets how slowly the level comes back, from 0.5 to 30 s. It starts at 3 s.",
+          "match": [
+            "release_s"
+          ]
+        },
+        {
+          "name": "VU meter",
+          "does": "Shows what the module takes away. The needle drops when it limits.",
+          "match": [
+            ".ir-vu",
+            ".ir-vusq",
+            ".ir-vu-lamp"
+          ]
+        },
+        {
+          "name": "LIM",
+          "does": "The red lamp lights when the module takes 1 dB or more away.",
+          "match": [
+            "[data-ir-lamp=\"lim\"]"
+          ]
+        },
+        {
+          "name": "IN lamp",
+          "does": "The red lamp lights while the module is in.",
+          "match": [
+            "[data-ir-lamp=\"lamp\"]"
+          ]
+        },
+        {
+          "name": "RMS",
+          "does": "The red key puts the module in or out. It starts in. When it is out, the sound goes straight through.",
+          "match": [
+            "insert"
+          ]
+        }
+      ],
+      "tasks": [
+        {
+          "title": "protect a loudspeaker from too much power",
+          "steps": [
+            "Push the bottom screw, pick the source at RECEIVER, then push the screw again.",
+            "Push RMS until the IN lamp lights.",
+            "Turn THRESHOLD to the average level that the loudspeaker can take.",
+            "Play the loudest programme.",
+            "Look that LIM lights and the needle drops.",
+            "Pick the .RmsLimited flow at the feed of the loudspeaker."
+          ],
+          "result": "The average level stays at THRESHOLD or below."
+        },
+        {
+          "title": "stop the short peaks as well",
+          "steps": [
+            "Go to an M466L.",
+            "Pick the .RmsLimited flow at its RECEIVER.",
+            "Push TRUE PEAK in.",
+            "Turn CEILING to the highest peak that you permit."
+          ],
+          "result": "The M466R holds the average, and the M466L holds the peaks."
+        }
+      ],
+      "faults": [
+        {
+          "sign": "Short loud peaks still pass.",
+          "cause": "The module measures an average, not peaks.",
+          "remedy": "Put an M466L after it with TRUE PEAK in."
+        },
+        {
+          "sign": "The sound stays quiet after a loud part.",
+          "cause": "RLS s is long.",
+          "remedy": "Turn RLS s down."
+        },
+        {
+          "sign": "The controls move, but the sound does not change.",
+          "cause": "You listen to the source flow, or RMS is out.",
+          "remedy": "Pick the .RmsLimited flow at the listener, and push RMS until its lamp lights."
+        },
+        {
+          "sign": "The face is dark and nothing moves.",
+          "cause": "The Audio Tap does not run on this computer.",
+          "remedy": "Start the Ward-Beck Audio Tap."
+        }
+      ]
+    }
+  ]
+}
