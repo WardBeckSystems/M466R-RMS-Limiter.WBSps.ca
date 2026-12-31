@@ -63,7 +63,7 @@ const thresholdScreen = (thresholdDecibels: number) => `${thresholdDecibels < 0 
  */
 export function m466r(id: string, labels: TapeStore, rackBreak = false): InsertFace {
   return {
-    id, label: 'RMS LIMITER', groups: [], panel: PANEL, rackBreak,
+    id, signalType: 'dynamics', label: 'RMS LIMITER', groups: [], panel: PANEL, rackBreak,
     // the gain reduction on the VU meter as the M466M reads it: 0 VU = none, −20 = 20 decibels taken
     meters: (live) => (live ? { ...live.meters, vu: -(+(live.meters.gr_db ?? 0)) } : {}),
     html: (settings: Record<string, Setting>) => ({
